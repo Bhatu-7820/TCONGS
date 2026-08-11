@@ -1,0 +1,261 @@
+.process-editorial-white {
+  background-color: var(--color-pure-white);
+  color: var(--color-text-light-primary);
+  border-top: 1px solid var(--color-border-light);
+  position: relative;
+  overflow: visible;
+}
+
+/* Scroll-Driven Storytelling Grid */
+.process-story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: stretch;
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .process-story-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+    align-items: stretch;
+  }
+}
+
+/* Left Timeline Column */
+.process-timeline-col {
+  width: 100%;
+}
+
+.vertical-timeline-wrapper {
+  position: relative;
+  max-width: 100%;
+  padding-left: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .vertical-timeline-wrapper {
+    padding-left: 3.75rem;
+  }
+}
+
+/* Dynamic Accent Line */
+.timeline-line-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1rem;
+  width: 2px;
+  background: var(--color-border-light);
+  border-radius: 2px;
+}
+
+@media (min-width: 768px) {
+  .timeline-line-track { left: 1.25rem; }
+}
+
+.timeline-line-active {
+  width: 100%;
+  background: var(--color-cobalt);
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Process Step Cards */
+.timeline-step-card {
+  position: relative;
+  padding: 1.85rem;
+  background: var(--color-offwhite);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  opacity: 0.65;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.timeline-step-card.active {
+  opacity: 1;
+  background: var(--color-pure-white);
+  border-color: var(--color-cobalt);
+  box-shadow: 0 14px 40px rgba(10, 13, 18, 0.1);
+  transform: translateX(6px);
+}
+
+.step-marker {
+  position: absolute;
+  left: -3.15rem;
+  top: 1.85rem;
+  z-index: 5;
+}
+
+@media (min-width: 768px) {
+  .step-marker { left: -3.9rem; }
+}
+
+.step-marker-inner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-pure-white);
+  border: 2px solid var(--color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light-secondary);
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(10, 13, 18, 0.06);
+}
+
+.timeline-step-card.active .step-marker-inner {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(33, 107, 255, 0.5);
+}
+
+.step-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.step-num {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--color-cobalt);
+}
+
+.step-phase-name {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--color-text-light-secondary);
+  text-transform: uppercase;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+  color: var(--color-charcoal);
+  transition: color 0.25s;
+}
+
+.timeline-step-card.active .step-title {
+  color: var(--color-charcoal);
+}
+
+.step-subtitle-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-cobalt);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.step-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-light-secondary);
+  line-height: 1.6;
+}
+
+/* Mobile Inlined Image Card */
+.mobile-step-visual {
+  display: block;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .mobile-step-visual {
+    display: none;
+  }
+}
+
+/* Right Sticky Desktop Image Column & Track */
+.process-sticky-visual-col {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .process-sticky-visual-col {
+    display: block;
+    height: 100%;
+    position: relative;
+  }
+}
+
+.sticky-visual-wrapper {
+  position: sticky;
+  top: 14vh;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Process Image Card (4:3 Aspect Ratio) */
+.process-image-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(10, 13, 18, 0.22);
+  border: 1px solid var(--color-border-dark);
+  background: var(--color-charcoal);
+}
+
+.mobile-img-card {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+}
+
+.process-step-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-image-card:hover .process-step-img {
+  transform: scale(1.04);
+}
+
+/* Overlay Info Card on Image */
+.process-img-overlay-info {
+  position: absolute;
+  bottom: 0;
+  inset-x: 0;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 13, 18, 0.88) 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.img-step-tag {
+  font-size: 0.68rem;
+  color: var(--color-cobalt);
+  letter-spacing: 0.08em;
+}
+
+.img-step-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.img-step-subtitle {
+  font-size: 0.82rem;
+  color: var(--color-text-dark-secondary);
+}

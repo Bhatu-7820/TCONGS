@@ -1,0 +1,171 @@
+/* Cinematic Opening Overlay */
+.cinematic-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Door Panels */
+.intro-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: #030712;
+  background-image: 
+    radial-gradient(circle at center, rgba(10, 17, 40, 0.9) 0%, rgba(3, 7, 18, 0.98) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+}
+
+.door-left {
+  left: 0;
+  border-right: 1px solid rgba(0, 102, 255, 0.4);
+}
+
+.door-right {
+  right: 0;
+  border-left: 1px solid rgba(0, 102, 255, 0.4);
+}
+
+/* Door Edge Glow */
+.door-edge-light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, #0066FF, #00E5FF, #0066FF, transparent);
+  box-shadow: 0 0 20px #0066FF, 0 0 35px #00E5FF;
+}
+
+.edge-right { right: 0; }
+.edge-left { left: 0; }
+
+/* Door Watermark Branding */
+.door-brand-watermark {
+  position: absolute;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: var(--font-heading);
+  user-select: none;
+}
+
+.door-left .door-brand-watermark { left: 3rem; }
+.door-right .door-brand-watermark { right: 3rem; text-align: right; }
+
+.wm-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.wm-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(0, 102, 255, 0.5);
+}
+
+/* Collision Impact Shaking */
+.impact-shake {
+  animation: shakeBounce 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shakeBounce {
+  0% { transform: scale(1) translateX(0); }
+  25% { transform: scale(1.01) translateX(-4px); }
+  50% { transform: scale(0.99) translateX(4px); }
+  75% { transform: scale(1.005) translateX(-2px); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+/* Collision Flash Burst */
+.collision-flash-burst {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #00E5FF 30%, #0066FF 60%, transparent 80%);
+  filter: blur(15px);
+  z-index: 10005;
+  pointer-events: none;
+}
+
+/* Center Blue Orb Container */
+.center-orb-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10010;
+  pointer-events: none;
+}
+
+/* Concentric Rings */
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 255, 0.5);
+}
+
+.ring-outer {
+  width: 130px;
+  height: 130px;
+  border-color: rgba(0, 102, 255, 0.6);
+}
+
+.ring-mid {
+  width: 100px;
+  height: 100px;
+  border-color: rgba(0, 229, 255, 0.7);
+  border-style: solid;
+  border-width: 1.5px;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.ring-inner {
+  width: 76px;
+  height: 76px;
+  border-color: rgba(255, 255, 255, 0.8);
+  border-left-color: transparent;
+}
+
+/* Core Electric Blue Orb */
+.core-electric-orb {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #00E5FF 35%, #0066FF 70%, #0A1128 100%);
+  box-shadow: 
+    0 0 30px #0066FF,
+    0 0 60px #00E5FF,
+    0 0 90px rgba(0, 102, 255, 0.8),
+    inset 0 0 15px #FFFFFF;
+}
+
+.orb-inner-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.4), transparent 70%);
+  filter: blur(8px);
+}

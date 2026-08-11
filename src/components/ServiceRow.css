@@ -1,0 +1,126 @@
+/* Service Row Styles */
+.service-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.25rem 2rem;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .service-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.service-row:hover,
+.service-row-hovered {
+  background-color: #F1F5F9;
+  padding-left: 2.5rem;
+}
+
+.row-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.row-number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-accent-blue);
+  opacity: 0.8;
+  min-width: 32px;
+}
+
+.row-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-subtag {
+  font-family: var(--font-heading);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.row-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--color-text-dark);
+  transition: color var(--transition-fast);
+}
+
+.service-row:hover .row-title {
+  color: var(--color-accent-blue);
+}
+
+.row-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin-top: 0.35rem;
+  max-width: 580px;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.row-tags {
+  display: none;
+  gap: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .row-tags {
+    display: flex;
+  }
+}
+
+.row-tag {
+  padding: 0.35rem 0.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.row-arrow-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-dark);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.service-row:hover .row-arrow-circle {
+  background-color: var(--color-accent-blue);
+  border-color: var(--color-accent-blue);
+  color: #FFFFFF;
+  transform: translate(3px, -3px);
+}

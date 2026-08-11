@@ -1,0 +1,215 @@
+.cta-deepblack-section {
+  background-color: var(--color-deep-black);
+  color: var(--color-text-dark-primary);
+  border-top: 1px solid var(--color-border-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle Controlled Blue Light Spotlight */
+.cta-blue-light-spotlight {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(33, 107, 255, 0.15) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+.cta-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .cta-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.cta-meaningful-headline {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-top: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .cta-meaningful-headline { font-size: 3.1rem; }
+}
+
+.cta-description {
+  font-size: 1rem;
+  color: var(--color-text-dark-secondary);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.cta-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cta-info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.info-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(33, 107, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-cobalt);
+  flex-shrink: 0;
+}
+
+.info-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--color-neutral-text);
+  display: block;
+}
+
+.info-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-offwhite);
+}
+
+/* Form Card Box */
+.form-card-box {
+  background: var(--color-dark-surface);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.form-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 1.35rem;
+  text-transform: uppercase;
+}
+
+.cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-neutral-text);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 0.8rem 0.95rem;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-offwhite);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--color-cobalt);
+  box-shadow: 0 0 12px rgba(33, 107, 255, 0.25);
+}
+
+.input-error {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.25) !important;
+}
+
+.field-error-text {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #EF4444;
+  margin-top: 2px;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Success Box */
+.form-success-box {
+  text-align: center;
+  padding: 2rem 0.5rem;
+}
+
+.success-icon-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(33, 107, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-cobalt);
+  margin: 0 auto 1.25rem;
+}
+
+.form-success-box h3 {
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.form-success-box p {
+  color: var(--color-text-dark-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.success-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}

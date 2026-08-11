@@ -1,0 +1,234 @@
+.navbar-studio {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.15rem 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-scrolled {
+  padding: 0.75rem 0;
+  background: rgba(3, 7, 18, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border-dark);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  display: none;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+@media (min-width: 1024px) {
+  .nav-center {
+    display: flex;
+  }
+}
+
+.nav-link {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-dark-secondary);
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-cobalt);
+}
+
+.dropdown-wrap {
+  position: relative;
+}
+
+.chevron-icon {
+  transition: transform 0.2s ease;
+}
+
+.chevron-icon.flip {
+  transform: rotate(180deg);
+}
+
+/* Glassmorphism Solutions Mega Dropdown */
+.mega-dropdown {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  background: rgba(18, 22, 32, 0.95);
+  border: 1px solid var(--color-border-cobalt);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(24px);
+  box-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(33, 107, 255, 0.2);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.15rem;
+  z-index: 1005;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Invisible hover bridge */
+.mega-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.mega-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-right: 1px solid var(--color-border-dark);
+  padding-right: 0.85rem;
+}
+
+.mega-cat {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-dark-secondary);
+  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mega-cat-icon {
+  color: var(--color-neutral-text);
+  transition: color 0.2s;
+}
+
+.mega-cat:hover, .mega-cat.active {
+  background: rgba(33, 107, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.mega-cat.active .mega-cat-icon, .mega-cat:hover .mega-cat-icon {
+  color: var(--color-cobalt);
+}
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.mega-card {
+  padding: 0.85rem 1rem;
+  background: rgba(10, 13, 18, 0.8);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+  display: block;
+}
+
+.mega-card:hover {
+  border-color: var(--color-cobalt);
+  background: rgba(33, 107, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(33, 107, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.mega-card h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+  color: var(--color-text-dark-primary);
+}
+
+.mega-card p {
+  font-size: 0.7rem;
+  color: var(--color-text-dark-secondary);
+  line-height: 1.4;
+}
+
+/* Nav Right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-cta {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.76rem;
+}
+
+.hamburger {
+  display: flex;
+  color: var(--color-text-dark-primary);
+}
+
+@media (min-width: 1024px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+/* Mobile Drawer Overlay */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  top: 60px;
+  background: rgba(3, 5, 8, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 999;
+}
+
+.mobile-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-dark-surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  border-bottom: 1px solid var(--color-border-dark);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mobile-drawer a {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-text-dark-primary);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mobile-drawer a:hover {
+  color: var(--color-cobalt);
+}

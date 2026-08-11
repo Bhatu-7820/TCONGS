@@ -1,0 +1,38 @@
+.scroll-banner {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, var(--color-brand-navy-deep), var(--color-brand-navy) 60%, var(--color-brand-navy-light));
+  color: #FFFFFF;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-banner .container {
+  position: relative;
+  z-index: 1;
+}
+
+.sb-headline {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .sb-headline { font-size: 2.3rem; }
+}
+
+.sb-highlight {
+  color: var(--color-brand-orange);
+}
+
+.sb-subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 560px;
+  margin: 0 auto;
+}

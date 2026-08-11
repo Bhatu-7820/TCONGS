@@ -1,0 +1,60 @@
+.growth-typographic-section {
+  background-color: var(--color-offwhite);
+  color: var(--color-charcoal);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.growth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formula-words-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.formula-line {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  line-height: 1.1;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .formula-line { font-size: 3.5rem; }
+}
+
+@media (min-width: 1200px) {
+  .formula-line { font-size: 4.5rem; }
+}
+
+.line-operator {
+  font-size: 1.8rem;
+  color: var(--color-cobalt);
+}
+
+.line-impact {
+  font-size: 2.5rem;
+  color: var(--color-cobalt);
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .line-impact { font-size: 4rem; }
+}
+
+@media (min-width: 1200px) {
+  .line-impact { font-size: 5rem; }
+}

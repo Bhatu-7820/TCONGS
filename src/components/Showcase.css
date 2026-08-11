@@ -1,0 +1,134 @@
+.showcase-dark-section {
+  background-color: var(--color-charcoal);
+  color: var(--color-text-dark-primary);
+  border-top: 1px solid var(--color-border-dark);
+  position: relative;
+}
+
+.showcase-scenes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .showcase-scenes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.showcase-card {
+  padding: 2rem;
+  background: var(--color-dark-surface);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.showcase-card:hover {
+  border-color: var(--color-border-cobalt);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(33, 107, 255, 0.2);
+}
+
+.showcase-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.scene-icon-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-cobalt);
+}
+
+.scene-tag {
+  font-size: 0.68rem;
+  color: var(--color-neutral-text);
+}
+
+.scene-arrow {
+  color: var(--color-neutral-text);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.showcase-card:hover .scene-arrow {
+  color: var(--color-cobalt);
+  transform: translate(2px, -2px);
+}
+
+/* 16:9 Aspect Ratio Frame & Image */
+.scene-aspect-container {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-card:hover .scene-img {
+  transform: scale(1.05);
+}
+
+.scene-img-badge {
+  position: absolute;
+  bottom: 0;
+  inset-x: 0;
+  padding: 0.65rem 0.85rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 13, 18, 0.85) 100%);
+  font-size: 0.62rem;
+  color: var(--color-neutral-text);
+  letter-spacing: 0.08em;
+}
+
+.scene-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.scene-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-dark-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.scene-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.scene-chip {
+  padding: 0.3rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  color: var(--color-offwhite);
+}
+
+.scene-btn {
+  width: 100%;
+}

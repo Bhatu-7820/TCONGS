@@ -1,0 +1,117 @@
+.about-editorial-section {
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-eyebrow-box {
+  margin-bottom: 1.25rem;
+}
+
+.badge-dark {
+  background: var(--color-accent-light);
+  color: var(--color-brand-orange);
+  border: 1px solid rgba(245, 166, 35, 0.25);
+}
+
+.about-hero-statement {
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+.statement-title {
+  font-size: 1.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .statement-title { font-size: 2.65rem; }
+}
+
+.text-accent {
+  background: linear-gradient(135deg, var(--color-brand-navy-light), var(--color-brand-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .about-grid-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.story-heading {
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 0.85rem;
+}
+
+.story-paragraph {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.about-cta-btn {
+  margin-top: 0.5rem;
+}
+
+/* Fact Cards Grid */
+.about-facts-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.fact-card {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.25s;
+}
+
+.fact-card:hover {
+  border-color: var(--color-brand-orange);
+  transform: translateY(-2px);
+}
+
+.fact-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.fact-icon {
+  color: var(--color-brand-orange);
+}
+
+.fact-num {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+}
+
+.fact-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.fact-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
