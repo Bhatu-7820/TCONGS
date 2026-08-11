@@ -212,11 +212,11 @@ export default function CTA() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label font-mono">YOUR NAME *</label>
+                    <label className="form-label font-mono">YOUR NAME / COMPANY NAME *</label>
                     <input
                       type="text"
                       className={`form-input ${errors.name ? 'input-error' : ''}`}
-                      placeholder="Alex Morgan"
+                      placeholder="Enter your name or company name"
                       value={formData.name}
                       onChange={(e) => handleInputChange('name', e.target.value)}
                     />
@@ -228,7 +228,7 @@ export default function CTA() {
                     <input
                       type="email"
                       className={`form-input ${errors.email ? 'input-error' : ''}`}
-                      placeholder="alex@company.com"
+                      placeholder="Enter your email address (name@company.com)"
                       value={formData.email}
                       onChange={(e) => handleInputChange('email', e.target.value)}
                     />
@@ -242,7 +242,7 @@ export default function CTA() {
                     <input
                       type="tel"
                       className={`form-input ${errors.phone ? 'input-error' : ''}`}
-                      placeholder="+91 99302 91461"
+                      placeholder="Enter your phone number"
                       value={formData.phone}
                       onChange={(e) => handleInputChange('phone', e.target.value)}
                     />
