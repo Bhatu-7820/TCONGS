@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import IntroVideo from './components/IntroVideo';
 import SectionTransition from './components/SectionTransition';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
@@ -18,7 +17,6 @@ import FloatingChatWidget from './components/FloatingChatWidget';
 import './index.css';
 
 export default function App() {
-  const [introFinished, setIntroFinished] = useState(false);
   const [navTransition, setNavTransition] = useState({ active: false, targetName: '' });
   const [selectedServiceId, setSelectedServiceId] = useState(null);
 
@@ -47,9 +45,6 @@ export default function App() {
     <div className="studio-app-root">
       {/* 0. Top Scroll Progress Indicator */}
       <ScrollProgress />
-
-      {/* 1. MP4 Metal Door Video + TCONGS Logo Intro */}
-      <IntroVideo onComplete={() => setIntroFinished(true)} />
 
       {/* 2. Internal Navigation Link Transition */}
       <SectionTransition active={navTransition.active} targetName={navTransition.targetName} />
