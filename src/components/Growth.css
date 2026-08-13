@@ -23,7 +23,7 @@
 
 .formula-line {
   font-family: var(--font-heading);
-  font-size: 2.2rem;
+  font-size: clamp(1.6rem, 6.5vw, 4.5rem);
   font-weight: 900;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -32,23 +32,14 @@
   will-change: transform;
 }
 
-@media (min-width: 768px) {
-  .formula-line { font-size: 3.5rem; }
-}
-
-@media (min-width: 1200px) {
-  .formula-line { font-size: 4.5rem; }
-}
-
 .line-operator {
   font-size: 1.8rem;
   color: var(--color-cobalt);
 }
 
 .line-impact {
-  font-size: 2.5rem;
+  font-size: clamp(2.2rem, 8vw, 5.5rem);
   color: var(--color-cobalt);
-  margin-top: 0.5rem;
 }
 
 @media (min-width: 768px) {

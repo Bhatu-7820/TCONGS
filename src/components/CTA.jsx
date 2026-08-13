@@ -112,12 +112,12 @@ export default function CTA() {
       />
 
       {/* Subtle Blue Spotlight */}
-      <div
-        className="cta-blue-light-spotlight"
+      <div 
+        className="cta-blue-light-spotlight" 
         style={{
           left: `${lightPos.x}px`,
           top: `${lightPos.y}px`
-        }}
+        }} 
       />
 
       <div className="container cta-container" style={{ position: 'relative', zIndex: 2 }}>

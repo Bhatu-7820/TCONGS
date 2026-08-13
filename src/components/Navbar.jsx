@@ -142,6 +142,8 @@ export default function Navbar({ onOpenContact, onSectionNavigate, onSelectServi
     navTo(null, 'services', 'SERVICES');
   };
 
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+
   return (
     <header className={`navbar-studio ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-inner">
@@ -251,7 +253,7 @@ export default function Navbar({ onOpenContact, onSectionNavigate, onSelectServi
             className="btn-studio btn-studio-primary nav-cta"
             onClick={onOpenContact}
           >
-            LET'S TALK <ArrowRight size={14} />
+            <span className="nav-cta-text">LET'S TALK</span> <ArrowRight size={14} />
           </MagneticButton>
 
           <button
@@ -265,21 +267,49 @@ export default function Navbar({ onOpenContact, onSectionNavigate, onSelectServi
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer Overlay */}
       {mobileMenuOpen && (
         <div className="mobile-drawer-overlay" onClick={() => setMobileMenuOpen(false)}>
           <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
             <a href="#home" onClick={(e) => navTo(e, 'home', 'HOME')}>HOME</a>
             <a href="#capabilities" onClick={(e) => navTo(e, 'capabilities', 'CAPABILITIES')}>CAPABILITIES</a>
-            <a href="#services" onClick={(e) => navTo(e, 'services', 'SERVICES')}>SERVICES</a>
+            
+            {/* Mobile Solutions Expandable Accordion */}
+            <div className="mobile-solutions-accordion">
+              <button
+                className="mobile-accordion-btn"
+                onClick={() => setMobileSolutionsOpen(!mobileSolutionsOpen)}
+              >
+                <span>SOLUTIONS</span>
+                <ChevronDown size={16} className={`chevron-icon ${mobileSolutionsOpen ? 'flip' : ''}`} />
+              </button>
+              {mobileSolutionsOpen && (
+                <div className="mobile-solutions-sublist">
+                  {solutionCategories.map((c) => {
+                    const CatIcon = c.icon;
+                    return (
+                      <button
+                        key={c.id}
+                        className="mobile-sol-item"
+                        onClick={(e) => handleSolutionSelect(e, c.id)}
+                      >
+                        <CatIcon size={16} className="mobile-sol-icon" />
+                        <span>{c.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <a href="#about" onClick={(e) => navTo(e, 'about', 'ABOUT')}>ABOUT</a>
             <a href="#process" onClick={(e) => navTo(e, 'process', 'PROCESS')}>PROCESS</a>
             <a href="#faq" onClick={(e) => navTo(e, 'faq', 'FAQ')}>FAQ</a>
             <a href="#contact" onClick={(e) => navTo(e, 'contact', 'CONTACT')}>CONTACT</a>
+
             <button
               onClick={() => { setMobileMenuOpen(false); onOpenContact(); }}
-              className="btn-studio btn-studio-primary"
-              style={{ width: '100%', marginTop: '1rem' }}
+              className="btn-studio btn-studio-primary mobile-drawer-cta"
             >
               LET'S TALK →
             </button>

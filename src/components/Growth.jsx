@@ -6,22 +6,33 @@ export default function Growth() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const el = document.getElementById('growth-formula-section');
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      const progress = Math.min(Math.max((windowH - rect.top) / (windowH + rect.height), 0), 1);
-      setScrollProgress(progress);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById('growth-formula-section');
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            const windowH = window.innerHeight;
+            const progress = Math.min(Math.max((windowH - rect.top) / (windowH + rect.height), 0), 1);
+            setScrollProgress(progress);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const leftShift = (scrollProgress - 0.5) * 160;
-  const rightShift = (0.5 - scrollProgress) * 160;
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const maxShift = isMobile ? 30 : 160;
+  const leftShift = (scrollProgress - 0.5) * maxShift;
+  const rightShift = (0.5 - scrollProgress) * maxShift;
 
   return (
     <section id="growth-formula-section" className="section-padding growth-typographic-section">

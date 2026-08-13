@@ -41,7 +41,7 @@ export default function Hero({ onOpenContact }) {
       <div className="container hero-container">
         {/* Left Column: Headline, Trusted Bar & Actions */}
         <div className="hero-text-col">
-          {/* Top Trusted Bar matching User Shared Image */}
+          {/* Top Trusted Bar */}
           <motion.div
             className="hero-trusted-bar"
             initial={{ opacity: 0, y: -12 }}

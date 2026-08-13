@@ -7,14 +7,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .showcase-modal-overlay {
+    padding: 1.5rem;
+  }
 }
 
 .showcase-modal-content {
   position: relative;
   width: 100%;
   max-width: 680px;
-  max-height: 90vh;
+  max-height: 92vh;
   background: var(--color-dark-surface);
   border: 1px solid var(--color-border-cobalt);
   border-radius: var(--radius-xl);
@@ -24,13 +30,13 @@
 
 .modal-close-btn {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 0.75rem;
+  right: 0.75rem;
   z-index: 10;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(10, 13, 18, 0.75);
+  background: rgba(10, 13, 18, 0.85);
   border: 1px solid var(--color-border-dark);
   color: var(--color-text-dark-primary);
   display: flex;

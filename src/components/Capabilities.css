@@ -12,11 +12,32 @@
   gap: 2.5rem;
 }
 
+.capabilities-cobalt-section {
+  background-color: #0F1B38;
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.matrix-canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
 .matrix-canvas {
   position: relative;
-  width: 380px;
-  height: 380px;
-  max-width: 100%;
+  width: min(320px, 88vw);
+  height: min(320px, 88vw);
+  margin: 0 auto;
+}
+
+@media (min-width: 480px) {
+  .matrix-canvas {
+    width: 380px;
+    height: 380px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -65,8 +86,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 120px;
-  height: 120px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   background: radial-gradient(circle, #216BFF 0%, #0A0D12 100%);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -78,9 +99,23 @@
   z-index: 5;
 }
 
+@media (min-width: 480px) {
+  .matrix-center-core {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+@media (min-width: 768px) {
+  .matrix-center-core {
+    width: 120px;
+    height: 120px;
+  }
+}
+
 .core-name {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
   font-weight: 900;
   color: #FFFFFF;
   letter-spacing: 0.1em;
@@ -88,7 +123,7 @@
 
 .core-sub {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.52rem;
   color: #8B929E;
   margin-top: 2px;
 }
@@ -97,8 +132,8 @@
 .matrix-node-btn {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #121620;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -111,16 +146,39 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
+@media (min-width: 480px) {
+  .matrix-node-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (min-width: 768px) {
+  .matrix-node-btn {
+    width: 56px;
+    height: 56px;
+  }
+}
+
 .matrix-node-btn:hover, .matrix-node-btn.active {
   background: #216BFF;
   border-color: #FFFFFF;
-  transform: translate(-50%, -50%) scale(1.15);
+  transform: translate(-50%, -50%) scale(1.12);
   box-shadow: 0 0 25px rgba(33, 107, 255, 0.5);
 }
 
 .node-icon {
   color: #8B929E;
   transition: color 0.2s;
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 480px) {
+  .node-icon {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .matrix-node-btn.active .node-icon, .matrix-node-btn:hover .node-icon {
@@ -129,15 +187,22 @@
 
 .node-label {
   font-family: var(--font-heading);
-  font-size: 0.52rem;
+  font-size: 0.46rem;
   font-weight: 800;
   color: #FFFFFF;
-  margin-top: 2px;
+  margin-top: 1px;
+}
+
+@media (min-width: 480px) {
+  .node-label {
+    font-size: 0.52rem;
+    margin-top: 2px;
+  }
 }
 
 /* Info Card */
 .matrix-info-card {
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 1.35rem;
   background: #121620;
   border: 1px solid rgba(33, 107, 255, 0.4);
   border-radius: var(--radius-xl);
@@ -147,20 +212,26 @@
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
 
+@media (min-width: 640px) {
+  .matrix-info-card {
+    padding: 1.5rem 2rem;
+  }
+}
+
 .info-tag {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   color: #216BFF;
   margin-bottom: 0.35rem;
 }
 
 .info-title {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 3vw, 1.15rem);
   font-weight: 900;
   margin-bottom: 0.35rem;
   color: #FFFFFF;
 }
 
 .info-desc {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: #8B929E;
 }
